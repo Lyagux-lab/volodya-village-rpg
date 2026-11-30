@@ -50,7 +50,7 @@ function saveGame(){try{localStorage.setItem('volodya-village-rpg-save-v1',JSON.
 function resetGame(){if(!confirm('Начать новую игру? Текущий прогресс будет удалён.'))return;try{localStorage.removeItem('volodya-village-rpg-save-v1')}catch(e){} location.reload()}
 function upgrade(k){if(s.points<=0)return;s.points--;s[k]++;note('Улучшен навык '+k);render()}
 let actionTimer=null;
-function startTimedAction(action,duration,label,animation,reward){if(actionTimer)return;const el=document.getElementById("actionTimer"),scene=document.getElementById("actionScene"),actor=document.getElementById("actor"),btn=document.querySelector("button[onclick=\"act(\'"+action+"\')\"]");let left=duration;if(btn)btn.disabled=true;animationType=animation;actionProgress=0;actionDuration=duration;actionStart=Date.now();el.innerHTML=label+": <b>"+left+"</b> сек.";actionTimer=setInterval(()=>{left--;actionProgress=1-left/duration;el.innerHTML=label+": <b>"+left+"</b> сек.";if(left<=0{clearInterval(actionTimer);actionTimer=null;if(btn)btn.disabled=false;animationType="idle";actionProgress=0;el.textContent="";reward();render()}},1000);}
+function startTimedAction(action,duration,label,animation,reward){if(actionTimer)return;const el=document.getElementById("actionTimer"),btn=document.querySelector("button[onclick=\"act(\'"+action+"\')\"]");let left=duration;if(btn)btn.disabled=true;animationType=animation;actionProgress=0;actionDuration=duration;actionStart=Date.now();el.innerHTML=label+": <b>"+left+"</b> сек.";actionTimer=setInterval(()=>{left--;actionProgress=1-left/duration;el.innerHTML=label+": <b>"+left+"</b> сек.";if(left<=0){clearInterval(actionTimer);actionTimer=null;if(btn)btn.disabled=false;animationType="idle";actionProgress=0;el.textContent="";reward();render()}},1000);}
 function act(a){if(a==='wood'){startTimedAction('wood',30,'🪓 Рубка леса','wood',()=>{let n=5+s.strength+s.build;s.wood+=n;gain(12);note('Нарублено '+n+' досок.');say('Рубка завершена! +'+n+' досок.')});return}
 if(a==='stone'){startTimedAction('stone',20,'⛏️ Добыча камня','walking',()=>{let n=3+s.strength;s.stone+=n;gain(10);note('Добыто '+n+' камней.');say('Камень добыт: +'+n+'.')});return}
 if(a==='work'){startTimedAction('work',45,'💼 Подработка','working',()=>{let n=20+s.level*5;s.money+=n;gain(15);note('Подработка: '+n+' рублей.');say('Заработано '+n+' рублей.')});return}
@@ -68,7 +68,6 @@ function room(){if(s.money<80||s.wood<25){say('Пристройка: 80 рубл
 function eventFamily(){if(!s.married)return;s.money=Math.max(0,s.money-10);gain(15);note('Семейный праздник.');say('Праздник во дворе: дети играют, соседи пьют чай, Володя улыбается.');render()}
 note('Володя приехал в деревню. Новая жизнь начинается!');quest('Собрать ресурсы для дома');render();
 
-<script>
 (function(){
 const c=document.getElementById('villageCanvas'),ctx=c.getContext('2d');let frame=0;
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
@@ -127,4 +126,4 @@ function draw(){
 }
 draw();
 })();
-</script></script></html>
+</script></html>
