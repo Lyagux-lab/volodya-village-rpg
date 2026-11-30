@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: volodya-village-rpg
+    runtime: static
+    buildCommand: echo "Static HTML game - no build required"
+    staticPublishPath: .
+    autoDeploy: true

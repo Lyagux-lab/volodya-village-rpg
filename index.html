@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Володя: Новая жизнь в деревне</title>
+<meta name="description" content="Деревенская RPG: построй дом, обустрой хозяйство, познакомься с соседями и создай семью.">
+<meta name="theme-color" content="#365b3e">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#e8f0df;color:#243224;padding:12px}main{max-width:760px;margin:auto}.top,.panel{background:white;border-radius:14px;padding:14px;margin:10px 0}.top{background:#365b3e;color:white}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid{grid-template-columns:repeat(2,1fr)}.stat{background:#f1f5ee;padding:10px;text-align:center;border-radius:10px;font-size:14px}button{border:0;border-radius:9px;padding:10px;background:#416d49;color:white;font-size:15px;margin:3px;cursor:pointer}button:disabled{opacity:.5}.story{background:#fff4d8;padding:10px;border-radius:8px}.log{max-height:160px;overflow:auto;background:#f4f6ef;padding:8px;border-radius:8px}.bar{height:9px;background:#dce5d8;border-radius:8px}.bar span{display:block;height:100%;background:#4b914c;width:0%}.yard{min-height:120px;background:linear-gradient(#9ed4f3 0 56%,#9ac17d 56%);display:flex;align-items:end;justify-content:center;border-radius:12px;font-size:65px;padding:10px}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}button{width:100%;margin:2px 0}}
+</style>
+<main id="app">
+<div class="top"><h1>🏡 Володя: Новая жизнь в деревне</h1><div id="chapter">Глава 1 — Начало</div><small>Построй дом, подружись с соседями, создай семью!</small></div>
+<div class="stats" id="stats"></div>
+<section class="panel"><button onclick="saveGame()">💾 Сохранить</button><button onclick="resetGame()">🔄 Новая игра</button><small id="saveStatus">Прогресс сохраняется в этом браузере автоматически.</small></section>
+<section class="panel"><h3>🧑‍🌾 Навыки</h3><div id="skills"></div></section>
+<section class="panel"><h3>🌳 Деревня</h3><div class="grid"><button onclick="act('wood')">🪓 Рубить лес</button><button onclick="act('stone')">⛏️ Камень</button><button onclick="act('work')">💼 Подработка</button><button onclick="act('rest')">🛏️ Отдых</button><button onclick="talk('neighbors')">🏘️ Соседи</button><button onclick="act('year')">📆 Прожить год</button></div></section>
+<section class="panel"><h3>🏠 Дом</h3><div class="yard" id="houseArt">🏚️</div><p id="houseProgress"></p><div class="bar"><span id="houseBar"></span></div><button onclick="act('house')">🔨 Строить следующий этап</button><button onclick="act('extra')">🏗️ Построить доп. здание</button><div id="buildings"></div></section>
+<section class="panel"><h3>📜 Сюжет</h3><div class="story" id="story"></div><button onclick="act('story')">➡️ Продолжить главу</button><button onclick="act('quests')">📋 Задания</button><div id="quests"></div></section>
+<section class="panel"><h3>👥 Жители</h3><div class="grid"><button onclick="talk('egor')">🧔 Егор</button><button onclick="talk('zina')">👵 Зина</button><button onclick="talk('grandpa')">👴 Дедушка</button><button onclick="talk('grandma')">👵 Бабушка</button><button onclick="talk('valera')">🍺 Валера</button></div><div class="story" id="dialog">Зайди к соседям поговорить.</div></section>
+<section class="panel"><h3>❤️ Семья</h3><div id="family"></div><div id="familyActions"></div></section>
+<section class="panel"><h3>📖 Дневник</h3><div class="log" id="log"></div></section>
+<footer style="text-align:center;padding:18px;color:#52644f">Самостоятельная браузерная игра · Прогресс хранится на этом устройстве</footer>
+</main>
+<script>
+const s={wood:15,stone:10,money:50,xp:0,level:1,year:1,points:0,strength:1,build:1,charisma:1,house:0,buildings:{bath:false,coop:false,garden:false,well:false,shed:false,garage:false,workshop:false,fence:false},wife:null,married:false,children:0,rooms:1,story:0,quests:[],log:[],talks:{},farm:0};
+
+try { const saved = localStorage.getItem('volodya-village-rpg-save-v1'); if(saved){ const parsed=JSON.parse(saved); if(parsed && typeof parsed==='object') Object.assign(s, parsed); } } catch(e) { console.warn('Сохранение недоступно в этом браузере',e); }
+const stages=['Фундамент','Стены','Крыша','Окна и двери','Отделка'];
+const chapters=['Начало','Фундамент','Дом растёт','Хозяйство','Семейная жизнь','Дети','Большая семья'];
+const plots=['Володя приехал в деревню с мечтой построить собственный дом. Соседи присматриваются к новенькому.','Фундамент готов! Егор дал совет, а дедушка рассказал, где добывать крепкие доски.','Дом обретает форму. Зина принесла пирог, бабушка обещала помочь с уютом.','Володя обустраивает участок, заводит хозяйство и становится своим в деревне.','Дом готов! Володя выбирает спутницу жизни.','Семья растёт: детские голоса, новые хлопоты и расширение дома.','Хозяйство процветает. Володя стал уважаемым жителем деревни.'];
+const buildingCosts={bath:[25,10,60],coop:[15,5,30],garden:[10,3,20],well:[15,15,40],shed:[20,5,30],garage:[30,15,80],workshop:[25,15,60],fence:[20,5,25]};
+const buildingNames={bath:'Баня',coop:'Курятник',garden:'Огород',well:'Колодец',shed:'Сарай',garage:'Гараж',workshop:'Мастерская',fence:'Забор'};
+function say(t){document.getElementById('dialog').textContent=t}
+function note(t){s.log.unshift(`Год ${s.year}: ${t}`);s.log=s.log.slice(0,40)}
+function gain(n){s.xp+=n;while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;s.points++;note('Уровень повышен! Получено очко навыка.')}}
+function escape(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function quest(t){if(!s.quests.includes(t))s.quests.push(t)}
+function render(){document.getElementById('stats').innerHTML=[['🪵 Доски',s.wood],['🪨 Камень',s.stone],['💰 Деньги',s.money],['⭐ Опыт',s.xp],['📈 Уровень',s.level],['📅 Год',s.year]].map(x=>`<div class="stat">${x[0]}<br><b>${x[1]}</b></div>`).join('');
+document.getElementById('chapter').textContent=`Глава ${Math.min(s.story+1,7)} — ${chapters[Math.min(s.story,6)]}`;
+document.getElementById('skills').innerHTML=`Сила ${s.strength} · Строительство ${s.build} · Харизма ${s.charisma} · Очки: ${s.points}<div class="grid">${['strength','build','charisma'].map(k=>`<button onclick="upgrade('${k}')" ${s.points<1?'disabled':''}>⬆ ${({strength:'Сила',build:'Стройка',charisma:'Харизма'})[k]}</button>`).join('')}</div>`;
+document.getElementById('houseProgress').textContent=`Дом: ${s.house}/5 этапов ${s.house<5?'— '+stages[s.house]:'— готов!'}`;
+document.getElementById('houseBar').style.width=(s.house*20)+'%';document.getElementById('houseArt').textContent=['🏚️','🧱','🏠','🏡','🏡','🏡'][s.house];
+document.getElementById('buildings').innerHTML='<h4>Постройки</h4>'+Object.entries(s.buildings).map(([k,v])=>`${buildingNames[k]}: ${v?'✅':'—'}`).join('<br>')+`<br>Комнат: ${s.rooms} · Урожай: ${s.farm}`;
+document.getElementById('story').textContent=plots[Math.min(s.story,6)];document.getElementById('quests').innerHTML=s.quests.map(q=>'✅ '+escape(q)).join('<br>');
+let family=document.getElementById('family'),actions=document.getElementById('familyActions');
+if(s.house<5){family.textContent=`Заверши дом, осталось ${5-s.house} этапов.`;actions.innerHTML=''}
+else if(!s.wife){family.textContent='Выбери девушку для отношений:';actions.innerHTML=['Маша','Катя','Настя'].map(n=>`<button onclick="chooseWife('${n}')">❤️ ${n}</button>`).join('')}
+else if(!s.married){family.textContent=`Володя встречается с ${s.wife}. Сделай предложение!`;actions.innerHTML='<button onclick="propose()">💍 Предложить руку</button>'}
+else{family.textContent=`Жена: ${s.wife} · Детей: ${s.children} · Комнат: ${s.rooms}`;actions.innerHTML='<button onclick="child()">👶 Ребёнок</button><button onclick="room()">🛏️ Новая комната</button><button onclick="eventFamily()">🎉 Семейный праздник</button>'}
+document.getElementById('log').innerHTML=s.log.map(x=>'<div>'+escape(x)+'</div>').join('');try{localStorage.setItem('volodya-village-rpg-save-v1',JSON.stringify(s))}catch(e){} }
+function saveGame(){try{localStorage.setItem('volodya-village-rpg-save-v1',JSON.stringify(s));document.getElementById('saveStatus').textContent='Сохранено в браузере!'}catch(e){document.getElementById('saveStatus').textContent='Не удалось сохранить: отключено хранилище браузера'}}
+function resetGame(){if(!confirm('Начать новую игру? Текущий прогресс будет удалён.'))return;try{localStorage.removeItem('volodya-village-rpg-save-v1')}catch(e){} location.reload()}
+function upgrade(k){if(s.points<=0)return;s.points--;s[k]++;note('Улучшен навык '+k);render()}
+function act(a){if(a==='wood'){let n=5+s.strength+s.build;s.wood+=n;gain(12);note(`Нарублено ${n} досок.`);say(`Лесорубство! +${n} досок.`)}
+if(a==='stone'){let n=3+s.strength;s.stone+=n;gain(10);note(`Добыто ${n} камней.`);say(`Камень добыт: +${n}.`)}
+if(a==='work'){let n=20+s.level*5;s.money+=n;gain(15);note(`Подработка: ${n} рублей.`);say(`Заработано ${n} рублей.`)}
+if(a==='rest'){gain(5);note('Володя отдохнул.');say('Отдых и силы восстановлены!')}
+if(a==='house'){if(s.house>=5){say('Дом уже готов!');return}let w=Math.max(3,8-s.build),st=5;if(s.wood<w||s.stone<st){say(`Не хватает. Нужно ${w} досок и ${st} камня.`);return}s.wood-=w;s.stone-=st;s.house++;gain(30+s.build*3);note('Завершён этап: '+stages[s.house-1]);if(s.house===1)s.story=1;if(s.house===3)s.story=2;if(s.house===5){s.story=4;quest('Завершить строительство дома')}say('Готово: '+stages[s.house-1]);}
+if(a==='extra'){let key=Object.keys(s.buildings).find(k=>!s.buildings[k]);if(!key){say('Все здания построены!');return}let c=buildingCosts[key];if(s.wood<c[0]||s.stone<c[1]||s.money<c[2]){say(`Следом: ${buildingNames[key]}. Нужно ${c[0]} досок, ${c[1]} камня, ${c[2]} рублей.`);return}s.wood-=c[0];s.stone-=c[1];s.money-=c[2];s.buildings[key]=true;if(key==='garden')s.farm+=2;gain(25);note('Построено: '+buildingNames[key]);say('Постройка завершена: '+buildingNames[key]);}
+if(a==='year'){s.year++;s.money+=10;if(s.buildings.garden)s.farm+=3;gain(10);note('Прошёл год.');say('Прошёл год деревенской жизни.')}
+if(a==='story'){if(s.house>=5)s.story=4;if(s.married&&s.children>0)s.story=5;if(s.children>=3)s.story=6;else if(s.house>=3)s.story=Math.max(s.story,3);else if(s.house>0)s.story=Math.max(s.story,1);note('Сюжетная глава обновлена.');say('История продолжается!')}
+if(a==='quests')say('Задания: собирать ресурсы, построить дом, обустроить хозяйство, познакомиться с соседями, создать семью.');render()}
+function talk(k){let d={egor:['Егор: «Сосед, доски бери из леса. Забор лучше сразу ставить!»','Егор: «На стройке главное — не спешить с фундаментом.»'],zina:['Зина: «Володя, вот пирожки! Загляни вечером в клуб.»','Зина: «Девушки у нас хорошие, присмотрись!»'],grandpa:['Дедушка: «Сруб должен стоять крепко. Я два дома поставил!»','Дедушка: «Колодец и баня в хозяйстве — самое важное.»'],grandma:['Бабушка: «Дом без занавесок — просто стены. Вот варенье!»','Бабушка: «Семья — это забота и горячий суп.»'],valera:['Валера: «Ну чё, Володь... строишь? Ладно, не обращай внимания. Держись!»','Валера: «Жизнь непростая, брат. Дом — дело хорошее.»'],neighbors:['Егор предлагает помощь, Зина зовёт на чай, а Валера ворчит, что опять всё строят.']};let ar=d[k]||d.neighbors,i=s.talks[k]||0;s.talks[k]=i+1;say(ar[i%ar.length]);gain(3);note('Разговор: '+k);render()}
+function chooseWife(n){if(s.house<5)return;s.wife=n;s.story=4;note('Володя начал отношения с '+n);say(n+' согласилась встречаться с Володей.');render()}
+function propose(){if(!s.wife)return;s.married=true;s.story=5;note('Свадьба! Володя женился на '+s.wife);say(`💒 Свадьба! Егор произносит тост, Зина плачет от счастья, Валера кричит «Горько!». Володя и ${s.wife} теперь семья.`);render()}
+function child(){if(!s.married){say('Сначала сыграй свадьбу!');return}if(s.children>=4){say('Четверо детей — дом полон веселья!');return}if(s.rooms<=s.children){say('Нужна новая комната для ребёнка.');return}s.children++;s.story=5;gain(40);note('В семье родился ребёнок!');say('👶 Родился ребёнок! Соседи принесли подарки.');render()}
+function room(){if(s.money<80||s.wood<25){say('Пристройка: 80 рублей и 25 досок.');return}s.money-=80;s.wood-=25;s.rooms++;gain(25);note('Пристроена комната.');say('Комната пристроена!');render()}
+function eventFamily(){if(!s.married)return;s.money=Math.max(0,s.money-10);gain(15);note('Семейный праздник.');say('Праздник во дворе: дети играют, соседи пьют чай, Володя улыбается.');render()}
+note('Володя приехал в деревню. Новая жизнь начинается!');quest('Собрать ресурсы для дома');render();
+</script></html>
