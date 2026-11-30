@@ -123,6 +123,6 @@ function draw(){
  requestAnimationFrame(draw);
 }
 draw();
-document.getElementById('app').addEventListener('click',function(ev){const b=ev.target.closest('button');if(!b)return;const code=b.getAttribute('onclick')||'';if(/act\\('(wood|stone|work|house|extra)'\\)/.test(code))return;let anim='talk';if(/chooseWife|propose|child|eventFamily/.test(code))anim='celebrate';if(/room\\(/.test(code))anim='building';transientAnimType=anim;transientAnimUntil=Date.now()+1800;actionProgress=0;});
+document.getElementById('app').addEventListener('click',function(ev){const b=ev.target.closest('button');if(!b)return;const code=b.getAttribute('onclick')||'';if(/act\('(wood|stone|work|house|extra)'\)/.test(code))return;let anim='talk';if(/chooseWife|propose|child|eventFamily/.test(code))anim='celebrate';if(/room\(/.test(code))anim='building';transientAnimType=anim;transientAnimUntil=Date.now()+1800;actionProgress=0;});
 })();
 </script></html>
