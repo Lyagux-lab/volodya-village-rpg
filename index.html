@@ -37,7 +37,7 @@ function render(){document.getElementById('stats').innerHTML=[['🪵 Доски'
 document.getElementById('chapter').textContent=`Глава ${Math.min(s.story+1,7)} — ${chapters[Math.min(s.story,6)]}`;
 document.getElementById('skills').innerHTML=`Сила ${s.strength} · Строительство ${s.build} · Харизма ${s.charisma} · Очки: ${s.points}<div class="grid">${['strength','build','charisma'].map(k=>`<button onclick="upgrade('${k}')" ${s.points<1?'disabled':''}>⬆ ${({strength:'Сила',build:'Стройка',charisma:'Харизма'})[k]}</button>`).join('')}</div>`;
 document.getElementById('houseProgress').textContent=`Дом: ${s.house}/5 этапов ${s.house<5?'— '+stages[s.house]:'— готов!'}`;
-document.getElementById('houseBar').style.width=(s.house*20)+'%';document.getElementById('houseArt').textContent=['🏚️','🧱','🏠','🏡','🏡','🏡'][s.house];
+document.getElementById('houseBar').style.width=(s.house*20)+'%';
 document.getElementById('buildings').innerHTML='<h4>Постройки</h4>'+Object.entries(s.buildings).map(([k,v])=>`${buildingNames[k]}: ${v?'✅':'—'}`).join('<br>')+`<br>Комнат: ${s.rooms} · Урожай: ${s.farm}`;
 document.getElementById('story').textContent=plots[Math.min(s.story,6)];document.getElementById('quests').innerHTML=s.quests.map(q=>'✅ '+escape(q)).join('<br>');
 let family=document.getElementById('family'),actions=document.getElementById('familyActions');
