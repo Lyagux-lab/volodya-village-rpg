@@ -4,8 +4,7 @@
 <meta name="description" content="Деревенская RPG: построй дом, обустрой хозяйство, познакомься с соседями и создай семью.">
 <meta name="theme-color" content="#365b3e">
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#e8f0df;color:#243224;padding:12px}main{max-width:760px;margin:auto}.top,.panel{background:white;border-radius:14px;padding:14px;margin:10px 0}.top{background:#365b3e;color:white}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid{grid-template-columns:repeat(2,1fr)}.stat{background:#f1f5ee;padding:10px;text-align:center;border-radius:10px;font-size:14px}button{border:0;border-radius:9px;padding:10px;background:#416d49;color:white;font-size:15px;margin:3px;cursor:pointer}button:disabled{opacity:.5}.story{background:#fff4d8;padding:10px;border-radius:8px}.log{max-height:160px;overflow:auto;background:#f4f6ef;padding:8px;border-radius:8px}.bar{height:9px;background:#dce5d8;border-radius:8px}.bar span{display:block;height:100%;background:#4b914c;width:0%}.yard{min-height:260px;background:linear-gradient(#8bd0f5 0 55%,#76ad56 55% 100%);display:flex;align-items:end;justify-content:center;border-radius:14px;font-size:clamp(90px,22vw,150px);padding:10px;position:relative;overflow:hidden;box-shadow:inset 0 -12px 0 #5c963f}.yard:before{content:"☀️ 🌳 🌲";position:absolute;top:8px;left:8px;right:8px;text-align:center;font-size:32px}.yard:after{content:"🏡";position:absolute;bottom:2px;right:8%;font-size:clamp(95px,23vw,160px);filter:drop-shadow(3px 6px 2px #31582b)}.yard #houseArt{z-index:1}.scene{height:110px;margin-top:8px;border-radius:12px;background:linear-gradient(#c9e8fb,#b8d99a);position:relative;overflow:hidden;font-size:42px;display:flex;align-items:center}.actor{position:absolute;left:4%;bottom:8px;transition:left .7s ease}.tree{position:absolute;right:12%;bottom:4px;font-size:55px}.scene.walking .actor{animation:walkToTree 2s forwards}.scene.chopping .actor{left:60%;animation:axeSwing .55s infinite alternate}.scene.building .actor{left:65%;animation:hammer .4s infinite alternate}.scene.working .actor{left:45%;animation:workMotion .6s infinite alternate}@keyframes walkToTree{to{left:60%}}@keyframes axeSwing{to{transform:rotate(-25deg) translateY(-4px)}}@keyframes hammer{to{transform:rotate(-20deg) translateY(-3px)}}@keyframes workMotion{to{transform:translateY(-5px)}}
-@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}button{width:100%;margin:2px 0}}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#e8f0df;color:#243224;padding:12px}main{max-width:760px;margin:auto}.top,.panel{background:white;border-radius:14px;padding:14px;margin:10px 0}.top{background:#365b3e;color:white}.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid{grid-template-columns:repeat(2,1fr)}.stat{background:#f1f5ee;padding:10px;text-align:center;border-radius:10px;font-size:14px}button{border:0;border-radius:9px;padding:10px;background:#416d49;color:white;font-size:15px;margin:3px;cursor:pointer}button:disabled{opacity:.5}.story{background:#fff4d8;padding:10px;border-radius:8px}.log{max-height:160px;overflow:auto;background:#f4f6ef;padding:8px;border-radius:8px}.bar{height:9px;background:#dce5d8;border-radius:8px}.bar span{display:block;height:100%;background:#4b914c;width:0%}body{background:#26351f;color:#3d2916;font-family:Georgia,serif;padding:8px}main{max-width:1000px}.top,.panel{background:#d7b27b;border:4px solid #6c4726;border-radius:8px;box-shadow:inset 0 0 0 2px #e8c998;padding:10px;margin:8px 0}.top{background:#4a3922;color:#fff0c8;text-align:center}.top h1{margin:4px}.stats{grid-template-columns:repeat(3,1fr);gap:5px}.stat{background:#3e3020;color:#ffe7b0;border:2px solid #9a6a37;border-radius:5px;padding:7px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr);gap:5px}button{background:#9c6935;color:#fff1c8;border:2px solid #5b3b20;border-radius:5px;font-family:Georgia,serif;font-weight:bold;box-shadow:0 2px 0 #4a2d17;padding:9px;margin:2px}button:active{transform:translateY(2px);box-shadow:none}.story{background:#f0d7a2;border:2px solid #8a5a2a;color:#482f17}.log{background:#302817;color:#dfc48b;border:2px solid #79552e}.bar{height:13px;background:#3a2a1a;border:2px solid #70502a;border-radius:3px}.bar span{background:linear-gradient(90deg,#74b541,#b5d86d)}.yard{height:auto;min-height:0;background:#1f301b;border:4px solid #74502c;padding:0;overflow:hidden;border-radius:5px;box-shadow:0 3px 0 #3b2613}.yard canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.scene{display:none}.yard:before,.yard:after{display:none}@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}button{width:100%;margin:2px 0}}
 </style>
 <main id="app">
 <div class="top"><h1>🏡 Володя: Новая жизнь в деревне</h1><div id="chapter">Глава 1 — Начало</div><small>Построй дом, подружись с соседями, создай семью!</small></div>
@@ -13,7 +12,7 @@
 <section class="panel"><button onclick="saveGame()">💾 Сохранить</button><button onclick="resetGame()">🔄 Новая игра</button><small id="saveStatus">Прогресс сохраняется в этом браузере автоматически.</small></section>
 <section class="panel"><h3>🧑‍🌾 Навыки</h3><div id="skills"></div></section>
 <section class="panel"><h3>🌳 Деревня</h3><div class="grid"><button onclick="act('wood')">🪓 Рубить лес</button><button onclick="act('stone')">⛏️ Камень</button><button onclick="act('work')">💼 Подработка</button><button onclick="act('rest')">🛏️ Отдых</button><button onclick="talk('neighbors')">🏘️ Соседи</button><button onclick="act('year')">📆 Прожить год</button></div><div id="actionTimer" class="story" aria-live="polite"></div></section>
-<section class="panel"><h3>🏠 Дом</h3><div class="yard" id="houseArt">🏚️</div><div class="scene" id="actionScene"><span class="actor" id="actor">🧑‍🌾🪓</span><span class="tree" id="sceneTree">🌲</span></div><p id="houseProgress"></p><div class="bar"><span id="houseBar"></span></div><button onclick="act('house')">🔨 Строить следующий этап</button><button onclick="act('extra')">🏗️ Построить доп. здание</button><div id="buildings"></div></section>
+<section class="panel"><h3>🏠 Дом</h3><div class="yard"><canvas id="villageCanvas" width="900" height="470" aria-label="Анимированная деревенская сцена"></canvas></div><p id="houseProgress"></p><div class="bar"><span id="houseBar"></span></div><button onclick="act('house')">🔨 Строить следующий этап</button><button onclick="act('extra')">🏗️ Построить доп. здание</button><div id="buildings"></div></section>
 <section class="panel"><h3>📜 Сюжет</h3><div class="story" id="story"></div><button onclick="act('story')">➡️ Продолжить главу</button><button onclick="act('quests')">📋 Задания</button><div id="quests"></div></section>
 <section class="panel"><h3>👥 Жители</h3><div class="grid"><button onclick="talk('egor')">🧔 Егор</button><button onclick="talk('zina')">👵 Зина</button><button onclick="talk('grandpa')">👴 Дедушка</button><button onclick="talk('grandma')">👵 Бабушка</button><button onclick="talk('valera')">🍺 Валера</button></div><div class="story" id="dialog">Зайди к соседям поговорить.</div></section>
 <section class="panel"><h3>❤️ Семья</h3><div id="family"></div><div id="familyActions"></div></section>
@@ -51,7 +50,7 @@ function saveGame(){try{localStorage.setItem('volodya-village-rpg-save-v1',JSON.
 function resetGame(){if(!confirm('Начать новую игру? Текущий прогресс будет удалён.'))return;try{localStorage.removeItem('volodya-village-rpg-save-v1')}catch(e){} location.reload()}
 function upgrade(k){if(s.points<=0)return;s.points--;s[k]++;note('Улучшен навык '+k);render()}
 let actionTimer=null;
-function startTimedAction(action,duration,label,animation,reward){if(actionTimer)return;const el=document.getElementById("actionTimer"),scene=document.getElementById("actionScene"),actor=document.getElementById("actor"),btn=document.querySelector("button[onclick=\"act(\'"+action+"\')\"]");let left=duration;if(btn)btn.disabled=true;scene.className="scene "+(animation==="wood"?"walking":animation);actor.textContent=animation==="wood"?"🧑‍🌾🪓":animation==="build"?"🧑‍🌾🔨":animation==="work"?"🧑‍🌾💼":"🧑‍🌾";el.innerHTML=label+": <b>"+left+"</b> сек.";if(animation==="wood")setTimeout(()=>{if(actionTimer){scene.className="scene chopping";el.innerHTML=label+": <b>"+left+"</b> сек. — Володя рубит дерево!"}},2000);actionTimer=setInterval(()=>{left--;el.innerHTML=label+": <b>"+left+"</b> сек.";if(left<=0){clearInterval(actionTimer);actionTimer=null;if(btn)btn.disabled=false;scene.className="scene";actor.textContent="🧑‍🌾";el.textContent="";reward();render()}},1000);}
+function startTimedAction(action,duration,label,animation,reward){if(actionTimer)return;const el=document.getElementById("actionTimer"),scene=document.getElementById("actionScene"),actor=document.getElementById("actor"),btn=document.querySelector("button[onclick=\"act(\'"+action+"\')\"]");let left=duration;if(btn)btn.disabled=true;animationType=animation;actionProgress=0;actionDuration=duration;actionStart=Date.now();el.innerHTML=label+": <b>"+left+"</b> сек.";actionTimer=setInterval(()=>{left--;actionProgress=1-left/duration;el.innerHTML=label+": <b>"+left+"</b> сек.";if(left<=0{clearInterval(actionTimer);actionTimer=null;if(btn)btn.disabled=false;animationType="idle";actionProgress=0;el.textContent="";reward();render()}},1000);}
 function act(a){if(a==='wood'){startTimedAction('wood',30,'🪓 Рубка леса','wood',()=>{let n=5+s.strength+s.build;s.wood+=n;gain(12);note('Нарублено '+n+' досок.');say('Рубка завершена! +'+n+' досок.')});return}
 if(a==='stone'){startTimedAction('stone',20,'⛏️ Добыча камня','walking',()=>{let n=3+s.strength;s.stone+=n;gain(10);note('Добыто '+n+' камней.');say('Камень добыт: +'+n+'.')});return}
 if(a==='work'){startTimedAction('work',45,'💼 Подработка','working',()=>{let n=20+s.level*5;s.money+=n;gain(15);note('Подработка: '+n+' рублей.');say('Заработано '+n+' рублей.')});return}
@@ -68,4 +67,64 @@ function child(){if(!s.married){say('Сначала сыграй свадьбу!
 function room(){if(s.money<80||s.wood<25){say('Пристройка: 80 рублей и 25 досок.');return}s.money-=80;s.wood-=25;s.rooms++;gain(25);note('Пристроена комната.');say('Комната пристроена!');render()}
 function eventFamily(){if(!s.married)return;s.money=Math.max(0,s.money-10);gain(15);note('Семейный праздник.');say('Праздник во дворе: дети играют, соседи пьют чай, Володя улыбается.');render()}
 note('Володя приехал в деревню. Новая жизнь начинается!');quest('Собрать ресурсы для дома');render();
-</script></html>
+
+<script>
+(function(){
+const c=document.getElementById('villageCanvas'),ctx=c.getContext('2d');let frame=0;
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function pixelVolodya(x,y,pose){
+ // shadow
+ rect(x-18,y+47,38,7,'#40502c');
+ // boots
+ rect(x-13,y+38,10,12,'#55351e');rect(x+5,y+38,11,12,'#55351e');
+ // trousers
+ rect(x-12,y+25,24,16,'#3b5e83');if(pose==='walk'){let swing=Math.sin(frame/3)*4;rect(x-12+swing,y+29,9,13,'#3b5e83');rect(x+3-swing,y+29,9,13,'#3b5e83')}
+ // body and arms
+ rect(x-14,y+7,28,21,'#8b6038');rect(x-19,y+10,7,17,'#d7ad7b');rect(x+12,y+9,8,18,'#d7ad7b');
+ // neck head hair
+ rect(x-5,y+1,10,8,'#d7ad7b');rect(x-10,y-12,20,17,'#d7ad7b');rect(x-12,y-15,24,8,'#4c2b19');rect(x-10,y-16,6,6,'#4c2b19');rect(x+5,y-14,8,6,'#4c2b19');rect(x-8,y-7,3,3,'#30271d');rect(x+4,y-7,3,3,'#30271d');
+ if(pose==='chop'){let ang=Math.sin(frame/2)*.7;ctx.save();ctx.translate(x+16,y+13);ctx.rotate(-.8+ang);rect(0,0,4,25,'#80512a');rect(-6,-5,17,7,'#b7b9b8');ctx.restore();}else if(pose==='build'){rect(x+14,y+6,4,17,'#8a5b2b');rect(x+10,y+3,12,6,'#a9a9a9')}
+}
+function draw(){
+ frame++;let W=900,H=470;
+ // layered forest / sky
+ rect(0,0,W,H,'#477b3a');rect(0,0,W,150,'#6da4b7');rect(0,150,W,320,'#7c9a50');
+ // clouds
+ rect(90+(frame%900)/3,40,60,10,'#c7e4dc');rect(400,55,90,12,'#d5e8dc');
+ // forest silhouettes and foliage
+ for(let i=0;i<18;i++){let x=i*56-20;rect(x,120,35,100,'#395e2d');rect(x-12,80,58,50,'#3e7837');rect(x-5,60,42,38,'#4c8b3f');}
+ // dirt path
+ ctx.fillStyle='#b99461';ctx.beginPath();ctx.moveTo(220,210);ctx.lineTo(720,170);ctx.lineTo(830,470);ctx.lineTo(80,470);ctx.closePath();ctx.fill();
+ // cottage background
+ rect(680,140,130,95,'#ad8851');ctx.fillStyle='#7c5033';ctx.beginPath();ctx.moveTo(660,145);ctx.lineTo(750,80);ctx.lineTo(830,145);ctx.fill();rect(720,170,28,40,'#4d3722');rect(690,165,25,25,'#86b8ca');
+ // fence
+ for(let x=30;x<860;x+=45){rect(x,210,8,62,'#76512d');rect(x-4,212,16,6,'#a77b45');}rect(30,232,830,8,'#8e6537');
+ // tree for chopping at right
+ rect(770,195,22,82,'#6b4727');rect(742,145,78,65,'#38702e');rect(755,115,56,52,'#478b38');rect(770,88,30,36,'#579542');
+ // well + chicken
+ rect(100,300,90,18,'#74502c');rect(115,310,65,35,'#927042');rect(105,298,80,8,'#53391e');rect(135,300,8,42,'#51351e');rect(153,300,8,42,'#51351e');
+ // house foundation progressively
+ let stage=Math.min(5,s.house+(animationType==='building'?actionProgress:0));
+ let bx=330,by=260,bw=260,bh=150;
+ rect(bx,by+bh-20,bw,20,'#66625b');for(let x=bx;x<bx+bw;x+=28){rect(x,by+bh-20,20,20,'#817c72');rect(x+3,by+bh-17,14,14,'#aaa59a')}
+ // walls progressive
+ let wallh=stage>=1?Math.min(110,stage*22):0;
+ for(let row=0;row<Math.ceil(wallh/20);row++){rect(bx,by+bh-20-wallh+row*20,bw,17,'#a86d35');rect(bx,by+bh-20-wallh+row*20,bw,3,'#d39b55');for(let x=bx+5;x<bx+bw;x+=48)rect(x,by+bh-20-wallh+row*20,3,17,'#6e4525')}
+ // open roof beams then roof
+ if(stage>=2){for(let x=bx+10;x<bx+bw-10;x+=70){rect(x,by+30,8,70,'#8d5c31');}rect(bx,by+20,bw,8,'#89572b')}
+ if(stage>=3){ctx.fillStyle='#884333';ctx.beginPath();ctx.moveTo(bx-25,by+30);ctx.lineTo(bx+bw/2,by-65);ctx.lineTo(bx+bw+25,by+30);ctx.closePath();ctx.fill();for(let i=0;i<7;i++){rect(bx-12+i*42,by+16-i*13,36,6,'#b35d43')}}
+ if(stage>=4){rect(bx+45,by+50,35,38,'#5e3b23');rect(bx+130,by+42,30,32,'#7db7c7');rect(bx+133,by+42,5,32,'#e1d2b2');rect(bx+130,by+57,30,5,'#e1d2b2')}
+ if(stage>=5){rect(bx+180,by+45,30,42,'#704523');rect(bx+190,by+64,4,4,'#f3c65a');rect(bx+15,by+110,40,30,'#c29b5d')}
+ // chips flying during chopping
+ if(animationType==='wood'&&actionProgress>.07){for(let i=0;i<9;i++){let t=(frame+i*7)%45;rect(760-t*2,220-t*.9+(i%3)*7,5,5,'#e5bd72');}}
+ // character movement target
+ let cx=animationType==='wood'?Math.min(720,110+actionProgress*650):animationType==='building'?430:animationType==='working'?480:220;
+ let pose=animationType==='wood'?(actionProgress>.08?'chop':'walk'):animationType==='building'?'build':animationType==='working'?'walk':'idle';
+ pixelVolodya(cx,300,pose);
+ // little floating reward
+ if(animationType==='wood'&&actionProgress>.8){ctx.fillStyle='#fff4a8';ctx.font='bold 20px monospace';ctx.fillText('+ ДЕРЕВО',cx-20,250)}
+ requestAnimationFrame(draw);
+}
+draw();
+})();
+</script></script></html>
