@@ -12,7 +12,7 @@
 <div class="stats" id="stats"></div>
 <section class="panel"><button onclick="saveGame()">💾 Сохранить</button><button onclick="resetGame()">🔄 Новая игра</button><small id="saveStatus">Прогресс сохраняется в этом браузере автоматически.</small></section>
 <section class="panel"><h3>🧑‍🌾 Навыки</h3><div id="skills"></div></section>
-<section class="panel"><h3>🌳 Деревня</h3><div class="grid"><button onclick="act('wood')">🪓 Рубить лес</button><button onclick="act('stone')">⛏️ Камень</button><button onclick="act('work')">💼 Подработка</button><button onclick="act('rest')">🛏️ Отдых</button><button onclick="talk('neighbors')">🏘️ Соседи</button><button onclick="act('year')">📆 Прожить год</button></div></section>
+<section class="panel"><h3>🌳 Деревня</h3><div class="grid"><button onclick="act('wood')">🪓 Рубить лес</button><button onclick="act('stone')">⛏️ Камень</button><button onclick="act('work')">💼 Подработка</button><button onclick="act('rest')">🛏️ Отдых</button><button onclick="talk('neighbors')">🏘️ Соседи</button><button onclick="act('year')">📆 Прожить год</button></div><div id="actionTimer" class="story" aria-live="polite"></div></section>
 <section class="panel"><h3>🏠 Дом</h3><div class="yard" id="houseArt">🏚️</div><p id="houseProgress"></p><div class="bar"><span id="houseBar"></span></div><button onclick="act('house')">🔨 Строить следующий этап</button><button onclick="act('extra')">🏗️ Построить доп. здание</button><div id="buildings"></div></section>
 <section class="panel"><h3>📜 Сюжет</h3><div class="story" id="story"></div><button onclick="act('story')">➡️ Продолжить главу</button><button onclick="act('quests')">📋 Задания</button><div id="quests"></div></section>
 <section class="panel"><h3>👥 Жители</h3><div class="grid"><button onclick="talk('egor')">🧔 Егор</button><button onclick="talk('zina')">👵 Зина</button><button onclick="talk('grandpa')">👴 Дедушка</button><button onclick="talk('grandma')">👵 Бабушка</button><button onclick="talk('valera')">🍺 Валера</button></div><div class="story" id="dialog">Зайди к соседям поговорить.</div></section>
@@ -50,7 +50,9 @@ document.getElementById('log').innerHTML=s.log.map(x=>'<div>'+escape(x)+'</div>'
 function saveGame(){try{localStorage.setItem('volodya-village-rpg-save-v1',JSON.stringify(s));document.getElementById('saveStatus').textContent='Сохранено в браузере!'}catch(e){document.getElementById('saveStatus').textContent='Не удалось сохранить: отключено хранилище браузера'}}
 function resetGame(){if(!confirm('Начать новую игру? Текущий прогресс будет удалён.'))return;try{localStorage.removeItem('volodya-village-rpg-save-v1')}catch(e){} location.reload()}
 function upgrade(k){if(s.points<=0)return;s.points--;s[k]++;note('Улучшен навык '+k);render()}
-function act(a){if(a==='wood'){let n=5+s.strength+s.build;s.wood+=n;gain(12);note(`Нарублено ${n} досок.`);say(`Лесорубство! +${n} досок.`)}
+let woodTimerInterval=null;
+function startWoodTimer(){if(woodTimerInterval)return;let left=30;const el=document.getElementById('actionTimer');const woodBtn=document.querySelector("button[onclick=\"act('wood')\"]");if(woodBtn)woodBtn.disabled=true;el.innerHTML='🪓 Рубка леса: <b>30</b> сек.';woodTimerInterval=setInterval(()=>{left--;el.innerHTML=`🪓 Рубка леса: <b>${left}</b> сек.`;if(left<=0){clearInterval(woodTimerInterval);woodTimerInterval=null;if(woodBtn)woodBtn.disabled=false;el.textContent='';let n=5+s.strength+s.build;s.wood+=n;gain(12);note(`Нарублено ${n} досок.`);say(`Рубка завершена! +${n} досок.`);render();}},1000);}
+function act(a){if(a==='wood'){startWoodTimer();return}
 if(a==='stone'){let n=3+s.strength;s.stone+=n;gain(10);note(`Добыто ${n} камней.`);say(`Камень добыт: +${n}.`)}
 if(a==='work'){let n=20+s.level*5;s.money+=n;gain(15);note(`Подработка: ${n} рублей.`);say(`Заработано ${n} рублей.`)}
 if(a==='rest'){gain(5);note('Володя отдохнул.');say('Отдых и силы восстановлены!')}
